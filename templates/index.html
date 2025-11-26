@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conhecimentos de TI - HCTCO</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Cabeçalho -->
+    <header class="gradient-bg text-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="flex items-center justify-center space-x-4 mb-4">
+                <i class="fa-solid fa-book-medical text-5xl"></i>
+                <h1 class="text-5xl font-bold">Conhecimentos de TI</h1>
+            </div>
+            <p class="text-center text-xl text-blue-100 max-w-2xl mx-auto">
+                Portal de Documentação Técnica - HCTCO/Unifeso
+            </p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        
+        <!-- Bem-vindo -->
+        <section class="mb-12 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                Bem-vindo ao Portal de Documentação
+            </h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Aqui você encontra guias técnicos completos para instalação, configuração e suporte dos sistemas 
+                utilizados no Hospital de Clínicas de Teresópolis Constantino Ottaviano.
+            </p>
+        </section>
+
+        <!-- Cards de Documentação -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fa-solid fa-folder-open mr-2 text-blue-600"></i>
+                Documentações Disponíveis
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card CIHA -->
+                <a href="/ciha" class="block">
+                    <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-blue-600 h-full">
+                        <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6 mx-auto">
+                            <i class="fa-solid fa-hospital-user text-3xl text-blue-600"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-3 text-center">CIHA</h4>
+                        <p class="text-gray-600 mb-4 text-center">
+                            Instalação e Configuração do Sistema CIHA
+                        </p>
+                        <ul class="text-sm text-gray-500 space-y-2 mb-6">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Instalação do Software</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Configuração do Firebird</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Configuração de Rede</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Procedimentos de Atualização</li>
+                        </ul>
+                        <div class="text-center">
+                            <span class="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700">
+                                Acessar Documentação <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card Placeholder 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-gray-300 h-full opacity-60">
+                    <div class="flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-6 mx-auto">
+                        <i class="fa-solid fa-file-lines text-3xl text-gray-400"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-500 mb-3 text-center">Em Breve</h4>
+                    <p class="text-gray-400 mb-4 text-center">
+                        Nova documentação em desenvolvimento
+                    </p>
+                    <div class="text-center text-sm text-gray-400 mt-12">
+                        <i class="fa-solid fa-clock mr-2"></i>Aguarde...
+                    </div>
+                </div>
+
+                <!-- Card Placeholder 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-gray-300 h-full opacity-60">
+                    <div class="flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-6 mx-auto">
+                        <i class="fa-solid fa-file-lines text-3xl text-gray-400"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-500 mb-3 text-center">Em Breve</h4>
+                    <p class="text-gray-400 mb-4 text-center">
+                        Nova documentação em desenvolvimento
+                    </p>
+                    <div class="text-center text-sm text-gray-400 mt-12">
+                        <i class="fa-solid fa-clock mr-2"></i>Aguarde...
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-4">
+                <i class="fa-solid fa-hospital text-3xl text-blue-400 mb-2"></i>
+            </div>
+            <p class="text-gray-400 mb-2">
+                Hospital de Clínicas de Teresópolis Constantino Ottaviano
+            </p>
+            <p class="text-gray-500 text-sm">
+                Centro Universitário Serra dos Órgãos - UNIFESO
+            </p>
+            <div class="mt-4 pt-4 border-t border-gray-700 text-sm text-gray-500">
+                &copy; 2025 - Departamento de TI | Documentação Técnica
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Instalação e Configuração CIHA - Unifeso</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos personalizados para simulação de terminal/código */
+        .code-block {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            border-radius: 8px;
+        }
+        .lightbox-controls {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .lightbox-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+        .zoom-level {
+            color: white;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        .clickable-img {
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .clickable-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+    <!-- Navegação / Cabeçalho -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-hospital-user text-2xl"></i>
+                <span class="text-xl font-bold tracking-wide">Documentação CIHA</span>
+            </div>
+            <div><a href="/">Inicio</a></div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto my-8 p-6 bg-white rounded-lg shadow-md">
+        
+        <!-- Título do Documento -->
+        <header class="border-b pb-4 mb-6">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Instalação e Configuração CIHA</h1>
+            <p class="text-gray-600">Este documento tem como objetivo demonstrar como realizar a instalação e configuração para a impressão de receitas para o paciente no PEP e funcionamento do sistema.</p>
+        </header>
+
+        <!-- Seção 1: Instalação do Software -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4 border-l-4 border-blue-500 pl-3">1. Instalação do Software</h2>
+            
+            <div class="space-y-4">
+                <p>Cole o seguinte link no explorador de arquivos do Windows:</p>
+                <div class="bg-gray-100 p-3 rounded flex justify-between items-center">
+                    <code class="text-blue-600 break-all">ftp://ftp2.datasus.gov.br/public/sistemas/dsweb/SIHD/CIHA/Programas/</code>
+                    <button onclick="copyToClipboard('ftp://ftp2.datasus.gov.br/public/sistemas/dsweb/SIHD/CIHA/Programas/')" class="text-gray-500 hover:text-blue-700 ml-2" title="Copiar Link">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+
+                <!-- Imagem 1 -->
+                <div class="my-4 bg-white p-4 rounded-lg shadow-sm">
+                    <img src="{{ url_for('static', filename='img/Imagem1.png') }}" alt="Pasta FTP com os arquivos" class="w-full rounded border border-gray-200 clickable-img" onclick="openLightbox(this)">
+                    <p class="text-sm text-gray-500 text-center mt-2">Imagem 1: Pasta FTP com os arquivos</p>
+                </div>
+
+                <ul class="list-disc list-inside space-y-2 ml-2">
+                    <li>Dê dois cliques no arquivo <span class="font-bold">CIHA01_SETUP_20.00</span> e o instale.</li>
+                    <li>Clique em <strong>Next</strong> várias vezes até finalizar a instalação.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 2: Banco de Dados Firebird -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4 border-l-4 border-blue-500 pl-3">2. Instalação do Banco de Dados (Firebird)</h2>
+            
+            <p class="mb-3">Acesse o link abaixo para baixar o Firebird (versão 1.5.6), banco utilizado pelo CIHA:</p>
+            <a href="https://sourceforge.net/projects/firebird/files/firebird-win32/1.5.6-Release/Firebird-1.5.6.5026-0-Win32.exe/download" target="_blank" class="inline-flex items-center text-blue-600 hover:underline mb-4">
+                <i class="fa-solid fa-download mr-2"></i> Download Firebird 1.5.6
+            </a>
+
+            <!-- Imagem 2 -->
+            <div class="border border-gray-200 rounded p-2 bg-white my-4 text-center">
+                <img src="{{ url_for('static', filename='img/Imagem2.png') }}" alt="Download do Firebird" class="w-full max-w-2xl mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Download do Firebird]</span>'">
+            </div>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                <p class="font-bold text-yellow-700">Atenção:</p>
+                <p class="text-yellow-800">Após baixar, mude o nome do arquivo para <strong>banco</strong> e pressione Enter. Em seguida, execute o arquivo.</p>
+            </div>
+
+            <!-- Imagem 3 -->
+            <div class="border border-gray-200 rounded p-2 bg-white my-4 text-center">
+                <img src="{{ url_for('static', filename='img/Imagem3.png') }}" alt="Renomeando o arquivo para banco" class="w-full max-w-2xl mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Renomeando o arquivo para banco]</span>'">
+            </div>
+
+            <!-- Passo a Passo Instalação Firebird -->
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-bold text-lg mb-2">Passo A: Seleção de Idioma</h3>
+                    <p>Selecione <strong>Português (Standard)</strong>.</p>
+                    <!-- Imagem 4 -->
+                    <div class="border border-gray-200 rounded p-2 bg-gray-50 my-2 text-center">
+                        <img src="{{ url_for('static', filename='img/Imagem4.png') }}" alt="Seleção de Idioma" class="w-full max-w-md mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Seleção de Idioma]</span>'">
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-lg mb-2">Passo B: Componentes</h3>
+                    <p>Avance aceitando o contrato até chegar na seleção de componentes. Certifique-se de selecionar:</p>
+                    <ul class="list-disc list-inside ml-4 text-sm text-gray-700">
+                        <li>Binários Super Server</li>
+                        <li>Componentes do Programador e ferramentas de administração</li>
+                    </ul>
+                    <!-- Imagem 5 -->
+                    <div class="border border-gray-200 rounded p-2 bg-gray-50 my-2 text-center">
+                        <img src="{{ url_for('static', filename='img/Imagem5.png') }}" alt="Seleção de Componentes" class="w-full max-w-md mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Seleção de Componentes]</span>'">
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-lg mb-2">Passo C: Tarefas Adicionais (Crítico)</h3>
+                    <p>Selecione as opções EXATAMENTE conforme abaixo:</p>
+                    <div class="bg-gray-800 text-green-400 p-4 rounded-md code-block text-sm">
+                        [x] Usar o Guardian para controlar o servidor?<br>
+                        ( ) Executar como Aplicação<br>
+                        (•) Executar como um Serviço<br>
+                        <br>
+                        [x] Iniciar o Firebird automaticamente de cada vez que o Windows arranca<br>
+                        [x] "Instalar a aplicação no Painel de Controlo?"<br>
+                        [x] Criar a biblioteca cliente como GDS32.DLL para "retro-compatibilidade"
+                    </div>
+                    <!-- Imagem 6 -->
+                    <div class="border border-gray-200 rounded p-2 bg-gray-50 my-2 text-center">
+                        <img src="{{ url_for('static', filename='img/Imagem6.png') }}" alt="Configurações de Serviço e GDS32.DLL" class="w-full max-w-md mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Configurações de Serviço e GDS32.DLL]</span>'">
+                    </div>
+                </div>
+
+                <p>Após isso, clique em "Avançar". Na última etapa selecione a opção de <strong>iniciar o servidor Firebird</strong>.</p>
+            </div>
+        </section>
+
+        <!-- Seção 3: Configuração do Arquivo IBB -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4 border-l-4 border-blue-500 pl-3">3. Configuração de Rede</h2>
+            
+            <p class="mb-4">Acesse o caminho abaixo e edite o arquivo <code class="bg-gray-200 px-1 rounded">CIHA01.ibb</code> com o Bloco de Notas:</p>
+            <div class="bg-gray-100 p-2 rounded mb-4 font-mono text-sm">
+                C:\DATASUS\CIHA01
+            </div>
+
+            <!-- Imagem 7 -->
+            <div class="border border-gray-200 rounded p-2 bg-white my-2 text-center mb-4">
+                <img src="{{ url_for('static', filename='img/Imagem7.png') }}" alt="Explorer mostrando o arquivo CIHA01.ibb" class="w-full max-w-2xl mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Explorer mostrando o arquivo CIHA01.ibb]</span>'">
+            </div>
+
+            <p class="mb-2">Altere apenas a linha <strong>IP</strong> para apontar para o servidor do setor correspondente:</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <h4 class="font-bold text-blue-800 flex items-center gap-2">
+                        <i class="fa-solid fa-tooth"></i> Clínica de Odontologia
+                    </h4>
+                    <code class="block mt-2 text-blue-900 bg-blue-100 p-2 rounded">
+                        IP=INFOSUS1.UNIFESO.LAN
+                    </code>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                    <h4 class="font-bold text-green-800 flex items-center gap-2">
+                        <i class="fa-solid fa-person-walking"></i> Clínica de Fisioterapia
+                    </h4>
+                    <code class="block mt-2 text-green-900 bg-green-100 p-2 rounded">
+                        IP=INFOSUS2.UNIFESO.LAN
+                    </code>
+                </div>
+            </div>
+
+            <div class="bg-gray-900 text-gray-300 p-4 rounded-lg shadow-inner code-block text-sm overflow-x-auto">
+                <div class="mb-2 border-b border-gray-700 pb-2 text-xs text-gray-500">Exemplo do arquivo CIHA01.ibb</div>
+                <pre>[DB]
+PATH=C:\DATASUS\CIHA01\BANCO\CIHA01.FDB
+USER_NAME=SYSDBA
+PASSWORD=masterkey
+<span class="text-yellow-400 font-bold">IP=INFOSUS1.UNIFESO.LAN</span>  <-- Altere esta linha conforme o setor
+[CONFIGURACAO]
+EXIBIR=1
+SISTEMALOCAL=0</pre>
+            </div>
+
+            <!-- Imagem 8 -->
+            <div class="border border-gray-200 rounded p-2 bg-white my-4 text-center">
+                <img src="{{ url_for('static', filename='img/Imagem8.png') }}" alt="Arquivo CIHA01.ibb configurado" class="w-full max-w-2xl mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Arquivo CIHA01.ibb configurado]</span>'">
+            </div>
+            
+            <p class="mt-4 text-green-700 font-semibold flex items-center">
+                <i class="fa-solid fa-check-circle mr-2"></i>
+                Após isso, o CIHA já está funcionando e apontando para o servidor remoto.
+            </p>
+        </section>
+
+        <!-- Seção 4: Atualização -->
+        <section>
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4 border-l-4 border-blue-500 pl-3">4. Procedimento de Atualização</h2>
+            
+            <p class="mb-2">Caso precise atualizar o CIHA para a versão mais recente:</p>
+            <ol class="list-decimal list-inside space-y-3 ml-2">
+                <li>Acesse novamente o FTP: <code class="text-sm bg-gray-100 p-1">ftp://ftp2.datasus.gov.br/public/sistemas/dsweb/SIHD/CIHA/Programas/</code></li>
+                <li>Copie o arquivo <span class="font-bold">CIHA01_VER2031.exe</span> (ou versão superior) para o computador.</li>
+                <li>Execute o arquivo e clique em "Aceitar os termos de Uso".</li>
+            </ol>
+
+            <!-- Imagem 9/Final -->
+            <div class="border border-gray-200 rounded p-2 bg-white my-4 text-center">
+                <img src="{{ url_for('static', filename='img/Imagem9.png') }}" alt="Tela de Sucesso da Atualização" class="w-full max-w-md mx-auto rounded clickable-img" onclick="openLightbox(this)" onerror="this.parentElement.innerHTML='<span class=\'text-xs text-gray-400\'>[Imagem: Tela de Sucesso da Atualização / Logo Datasus]</span>'">
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-200 text-center p-6 text-sm text-gray-600 mt-12">
+        <p>&copy; 2025 Manual Técnico - Suporte de TI</p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBackground(event)">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="">
+        <div class="lightbox-controls">
+            <button class="lightbox-btn" onclick="zoomOut()" title="Diminuir">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <span id="zoom-level" class="zoom-level">100%</span>
+            <button class="lightbox-btn" onclick="zoomIn()" title="Aumentar">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <button class="lightbox-btn" onclick="resetZoom()" title="Resetar">
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Copiar para área de transferência
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Link copiado para a área de transferência!');
+            }, function(err) {
+                console.error('Erro ao copiar: ', err);
+            });
+        }
+
+        // Lightbox com zoom
+        let currentZoom = 1;
+        const zoomStep = 0.25;
+        const minZoom = 0.5;
+        const maxZoom = 3;
+
+        function openLightbox(img) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            currentZoom = 1;
+            updateZoom();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeLightboxOnBackground(event) {
+            if (event.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        }
+
+        function zoomIn() {
+            if (currentZoom < maxZoom) {
+                currentZoom += zoomStep;
+                updateZoom();
+            }
+        }
+
+        function zoomOut() {
+            if (currentZoom > minZoom) {
+                currentZoom -= zoomStep;
+                updateZoom();
+            }
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            updateZoom();
+        }
+
+        function updateZoom() {
+            const lightboxImg = document.getElementById('lightbox-img');
+            const zoomLevel = document.getElementById('zoom-level');
+            lightboxImg.style.transform = `scale(${currentZoom})`;
+            zoomLevel.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        // Fechar com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === '+' || e.key === '=') zoomIn();
+                if (e.key === '-') zoomOut();
+                if (e.key === '0') resetZoom();
+            }
+        });
+
+        // Zoom com scroll do mouse
+        document.getElementById('lightbox').addEventListener('wheel', function(e) {
+            e.preventDefault();
+            if (e.deltaY < 0) {
+                zoomIn();
+            } else {
+                zoomOut();
+            }
+        });
+    </script>
+</body>
+</html>
